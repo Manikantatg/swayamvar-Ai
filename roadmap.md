@@ -1,0 +1,25 @@
+# Swayamvar roadmap
+- [x] Add one supplied ivory embroidered jacket listing; editorial shop photo and matching white-background AI reference verified on desktop/mobile and with mapping tests (no paid generation run).
+- [ ] Enable jacket purchasing after owner confirms its selling price and available sizes/stock.
+- [x] Add five reference-based garment-only pictures; product display and Try-On share the same images (5 mapping tests passed; desktop/mobile image loading checked; body-preservation generation not tested).
+- [x] Correct Google shopper destination (routing tests passed; real Google OAuth not exercised) and add two distinct women's sample outfits (shop/product display verified; prices and stock await owner confirmation).
+- [x] Default daily photo try-ons to 10; admin allowance save/read-back and shopper quota display verified; quota/concurrency tests passed (no paid generation needed)
+- [x] Replace the homepage hero with three royal occasion arches; desktop/mobile shopping and Try-On sign-in entry checked (no paid generation)
+- [x] Implement the refined royal editorial homepage, folded velvet opening, supplied logo and verify shopping/Try-On entries on desktop and mobile (Try-On sign-in entry only; no paid generation)
+- [x] Royal redesign: cinematic curtain opening, palace campaign, prominent shopping/Try-On, royal collections and shared storefront styling
+- [x] Verify royal redesign on mobile and desktop, including shopping and Try-On entry (entry/sign-in prompt checked; no paid AI generation run)
+- [x] Refine premium homepage with prominent Try-On and compact mobile layout
+- [x] Add live camera capture and pose-tracked garment preview
+- [x] Verify camera flow and a real AI Stylist composite try-on (Google still alters some hand/body details; exact preservation is not supported)
+- [x] Phase 1 — Men's storefront, search, product pages, bag, accounts (temp AI images)
+- [ ] Phase 2 — Checkout & Razorpay payments (needs Razorpay keys)
+- [x] Phase 3 — AI Try-On (Google Virtual Try-On, saved to account, configurable daily allowance)
+- [x] Phase 4 — Admin dashboard & CMS
+- [x] AI Stylist (occasion/style/budget looks + nearby suggestions)
+- [x] Bag & wishlist micro-interactions
+- [ ] Phase 5 — WhatsApp notifications (needs WhatsApp Business account) & analytics
+- [x] Admin ERP/CRM: analytics, orders + invoices, returns, customers, follow-ups, abandoned bags, stock health, suppliers, purchase orders, GST & P&L, settings, global search
+- [ ] Coupon limits/dates and per-coupon revenue (not built yet)
+- [ ] Real checkout that creates orders (blocked: payment provider not chosen)
+
+- [x] Mahira-level round 2: curtain every visit, new menu bar, cinematic video hero

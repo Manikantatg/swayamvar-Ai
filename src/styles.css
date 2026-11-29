@@ -1,0 +1,376 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-display: "Cormorant Garamond", ui-serif, Georgia, serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 2px);
+  --radius-xl: calc(var(--radius) + 6px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-gold: var(--gold);
+  --color-gold-foreground: var(--gold-foreground);
+  --color-ink: var(--ink);
+  --color-ink-foreground: var(--ink-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0.25rem;
+  /* Pearl / ivory base, charcoal ink, maroon accent, champagne gold */
+  --background: oklch(0.975 0.008 85);
+  --foreground: oklch(0.24 0.01 60);
+  --card: oklch(0.99 0.005 85);
+  --card-foreground: oklch(0.24 0.01 60);
+  --popover: oklch(0.99 0.005 85);
+  --popover-foreground: oklch(0.24 0.01 60);
+  --primary: oklch(0.36 0.12 20);
+  --primary-foreground: oklch(0.97 0.012 85);
+  --secondary: oklch(0.94 0.015 80);
+  --secondary-foreground: oklch(0.24 0.01 60);
+  --muted: oklch(0.94 0.012 80);
+  --muted-foreground: oklch(0.5 0.015 60);
+  --accent: oklch(0.92 0.03 80);
+  --accent-foreground: oklch(0.3 0.06 30);
+  --gold: oklch(0.74 0.09 80);
+  --skin-1: oklch(0.88 0.04 60);
+  --skin-2: oklch(0.78 0.07 65);
+  --skin-3: oklch(0.66 0.09 55);
+  --skin-4: oklch(0.52 0.08 50);
+  --skin-5: oklch(0.38 0.06 45);
+  --gold-foreground: oklch(0.22 0.02 60);
+  --ink: oklch(0.2 0.01 50);
+  --ink-foreground: oklch(0.96 0.012 85);
+  --destructive: oklch(0.55 0.2 27);
+  --destructive-foreground: oklch(0.98 0 0);
+  --border: oklch(0.88 0.015 80);
+  --input: oklch(0.86 0.015 80);
+  --ring: oklch(0.74 0.09 80);
+  --chart-1: oklch(0.36 0.12 20);
+  --chart-2: oklch(0.74 0.09 80);
+  --chart-3: oklch(0.45 0.08 160);
+  --chart-4: oklch(0.4 0.08 260);
+  --chart-5: oklch(0.6 0.05 60);
+  --sidebar: oklch(0.97 0.01 85);
+  --sidebar-foreground: oklch(0.24 0.01 60);
+  --sidebar-primary: oklch(0.36 0.12 20);
+  --sidebar-primary-foreground: oklch(0.97 0.012 85);
+  --sidebar-accent: oklch(0.94 0.015 80);
+  --sidebar-accent-foreground: oklch(0.24 0.01 60);
+  --sidebar-border: oklch(0.88 0.015 80);
+  --sidebar-ring: oklch(0.74 0.09 80);
+
+  --gradient-veil: linear-gradient(180deg, oklch(0.15 0.02 30 / 0.05) 0%, oklch(0.15 0.02 30 / 0.65) 100%);
+  --hero-scrim: linear-gradient(90deg, oklch(0.16 0.015 30 / 0.85), oklch(0.16 0.015 30 / 0.25) 60%, transparent);
+  --hero-scrim-mobile: linear-gradient(180deg, transparent 5%, oklch(0.16 0.015 30 / 0.3) 28%, oklch(0.16 0.015 30 / 0.95) 80%);
+  --gradient-gold: linear-gradient(90deg, oklch(0.68 0.08 75), oklch(0.84 0.08 85), oklch(0.68 0.08 75));
+  --shadow-soft: 0 20px 50px -25px oklch(0.3 0.06 30 / 0.35);
+  --ease-lux: cubic-bezier(0.22, 1, 0.36, 1);
+  --royal-hero-veil: linear-gradient(90deg, color-mix(in oklab, var(--background) 88%, transparent), color-mix(in oklab, var(--background) 38%, transparent) 29%, transparent 48%);
+  --royal-mobile-veil: linear-gradient(180deg, transparent 28%, color-mix(in oklab, var(--ink) 20%, transparent) 43%, color-mix(in oklab, var(--ink) 94%, transparent) 70%);
+  --royal-curtain-shadow: inset -12px 0 35px color-mix(in oklab, var(--ink) 55%, transparent);
+  --royal-frame-shadow: 0 10px 32px -18px color-mix(in oklab, var(--primary) 20%, transparent);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: 0;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+@utility gold-rule {
+  height: 1px;
+  background: var(--gradient-gold);
+}
+
+@utility link-lux {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -3px;
+    height: 1px;
+    width: 100%;
+    background: var(--color-gold);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.5s var(--ease-lux);
+  }
+  &:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+}
+
+@utility veil {
+  background: var(--gradient-veil);
+}
+
+@utility shadow-soft {
+  box-shadow: var(--shadow-soft);
+}
+
+@utility shimmer {
+  background: linear-gradient(110deg, var(--color-muted) 30%, var(--color-accent) 50%, var(--color-muted) 70%);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s linear infinite;
+}
+
+@keyframes shimmer {
+  to { background-position: -200% 0; }
+}
+
+@keyframes kenburns {
+  from { transform: scale(1.08); }
+  to { transform: scale(1); }
+}
+
+@utility kenburns {
+  animation: kenburns 9s var(--ease-lux) forwards;
+}
+
+@utility shine {
+  background: linear-gradient(110deg, transparent 30%, color-mix(in oklab, var(--color-background) 30%, transparent) 50%, transparent 70%);
+  background-size: 250% 100%;
+  animation: shine-sweep 3.2s ease-in-out infinite;
+}
+@keyframes shine-sweep {
+  0% { background-position: 150% 0; }
+  60%, 100% { background-position: -100% 0; }
+}
+
+.premium-hero { height: 620px; }
+.hero-scrim { background: var(--hero-scrim); }
+@media (max-width: 767px) {
+  .premium-hero { height: 560px; }
+  .hero-scrim { background: var(--hero-scrim-mobile); }
+}
+
+@media print {
+  body > div header, body > div footer, aside, nav, [data-sonner-toaster] { display: none !important; }
+}
+
+/* Royal house: tactile framing, deliberate space and quiet cinematic motion. */
+.royal-hero { height: clamp(540px, calc(100svh - 200px), 720px); }
+.royal-campaign { object-position: center 58%; animation: royal-focus 2.8s var(--ease-lux) both; }
+.royal-hero-veil { background: var(--royal-hero-veil); }
+.royal-curtain { box-shadow: var(--royal-curtain-shadow); }
+.royal-monogram { display: grid; place-items: center; width: 110px; height: 135px; border: 1px solid var(--gold); border-radius: 55px 55px 0 0; }
+.royal-heading::after { content: ""; display: block; width: 56px; height: 1px; background: var(--gradient-gold); margin: 20px auto 0; }
+.palace-arch { border-radius: 46% 46% 0 0 / 26% 26% 0 0; }
+.royal-product-frame { border: 1px solid var(--border); box-shadow: var(--royal-frame-shadow); }
+.royal-product-frame::after { content: ""; pointer-events: none; position: absolute; inset: 7px; border: 1px solid color-mix(in oklab, var(--gold) 60%, transparent); border-radius: inherit; opacity: 0; transition: opacity 0.8s; }
+.group:hover .royal-product-frame::after { opacity: 1; }
+.royal-fittings { background: var(--primary); color: var(--primary-foreground); }
+.royal-ticker { overflow: hidden; border-block: 1px solid var(--border); }
+.royal-ticker-track { display: flex; width: max-content; animation: royal-procession 38s linear infinite; }
+.royal-ticker:hover .royal-ticker-track { animation-play-state: paused; }
+.royal-ticker-track span { display: inline-flex; align-items: center; gap: 32px; padding: 18px 32px; font-size: 12px; text-transform: uppercase; color: var(--muted-foreground); }
+.royal-ticker-track svg { width: 14px; height: 14px; color: var(--gold); }
+@keyframes royal-procession { to { transform: translateX(-50%); } }
+@keyframes royal-focus { from { transform: scale(1.035); } to { transform: scale(1); } }
+@media (max-width: 767px) {
+  .royal-hero { height: clamp(565px, calc(100svh - 145px), 680px); }
+  .royal-campaign { height: 64%; object-position: 78% center; }
+  .royal-hero-veil { background: var(--royal-mobile-veil); }
+  .royal-hero { background: var(--ink); color: var(--ink-foreground); }
+  .royal-hero-inner { align-items: flex-end; padding-bottom: 30px; }
+  .royal-hero-copy { width: 100%; max-width: 100%; }
+  .royal-hero-copy h1 { font-size: 54px; }
+  .royal-hero-copy > .eyebrow { color: var(--gold); font-size: 10px; }
+  .royal-hero-copy > .eyebrow span { background: var(--gold); }
+  .royal-hero-copy > p:nth-of-type(2) { font-size: 34px; margin-top: 10px; }
+  .royal-hero-copy em { color: var(--gold); }
+  .royal-hero-copy > p:nth-of-type(3) { color: var(--ink-foreground); margin-top: 12px; font-size: 12px; }
+  .royal-hero-copy > div { margin-top: 20px; gap: 8px; }
+  .royal-hero-copy > div a, .royal-hero-copy > div button { padding-inline: 12px; font-size: 11px; }
+  .royal-hero-copy > div button { background: transparent; color: var(--ink-foreground); border-color: var(--gold); }
+  .royal-hero-copy > div a { border-color: var(--gold); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .royal-ticker-track { animation: none; }
+
+}
+
+/* Cinematic stage hero (Mahira-inspired). */
+.royal-stage { height: 100svh; min-height: 640px; max-height: 980px; margin-top: calc(-1 * var(--royal-header-h, 0px)); padding-top: var(--royal-header-h, 0px); background: var(--ink); }
+.royal-stage-veil { background: linear-gradient(90deg, color-mix(in oklab, var(--ink) 92%, transparent) 0%, color-mix(in oklab, var(--ink) 60%, transparent) 45%, color-mix(in oklab, var(--ink) 35%, transparent) 100%), linear-gradient(0deg, color-mix(in oklab, var(--ink) 85%, transparent), transparent 40%); }
+.royal-dust { background-image: radial-gradient(circle at 20% 30%, color-mix(in oklab, var(--gold) 55%, transparent) 1px, transparent 1.5px), radial-gradient(circle at 70% 60%, color-mix(in oklab, var(--gold) 40%, transparent) 1px, transparent 1.5px); background-size: 140px 140px, 210px 210px; animation: royal-drift 26s linear infinite; opacity: 0.6; }
+@keyframes royal-drift { to { background-position: 140px -280px, -210px -420px; } }
+.royal-glass-btn { background: color-mix(in oklab, var(--ink) 35%, transparent); color: var(--ink-foreground); border-color: var(--gold); backdrop-filter: blur(6px); }
+.royal-glass-btn:hover { background: var(--gold); color: var(--gold-foreground); }
+.royal-arch-card { width: 30%; max-width: 210px; }
+.royal-arch-card.is-center { max-width: 250px; width: 36%; margin-bottom: 40px; }
+.royal-arch-card .palace-arch { box-shadow: 0 30px 60px -20px color-mix(in oklab, var(--ink) 80%, transparent), 0 0 0 6px color-mix(in oklab, var(--gold) 12%, transparent); }
+.royal-scroll-cue svg { animation: royal-bob 1.8s ease-in-out infinite; }
+@keyframes royal-bob { 50% { transform: translateY(6px); } }
+.royal-nav-link { position: relative; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.22em; }
+.royal-nav-link::after { content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 1px; background: var(--gradient-gold); transform: scaleX(0); transform-origin: right; transition: transform 0.5s var(--ease-lux); }
+.royal-nav-link:hover::after, .royal-nav-link[data-status="active"]::after { transform: scaleX(1); transform-origin: left; }
+.royal-intro-light { background: radial-gradient(ellipse at 50% 45%, color-mix(in oklab, var(--gold) 45%, transparent), transparent 60%); }
+@media (max-width: 1023px) {
+  .royal-stage { height: auto; max-height: none; min-height: 100svh; }
+  .royal-arch-row { padding-bottom: 8px; }
+  .royal-arch-card.is-center { margin-bottom: 20px; }
+}
+@media (prefers-reduced-motion: reduce) { .royal-dust, .royal-scroll-cue svg { animation: none; } }
+
+/* Royal editorial presentation: color roles remain centralized here. */
+:root {
+  --velvet-fold-gradient: linear-gradient(90deg, color-mix(in oklab, var(--primary) 38%, var(--ink)) 0%, var(--primary) 24%, color-mix(in oklab, var(--primary) 78%, var(--gold)) 39%, var(--primary) 55%, color-mix(in oklab, var(--primary) 30%, var(--ink)) 80%, color-mix(in oklab, var(--primary) 18%, var(--ink)) 100%);
+  --velvet-top-shadow: linear-gradient(180deg, color-mix(in oklab, var(--ink) 55%, transparent), transparent 25%, transparent 80%, color-mix(in oklab, var(--ink) 55%, transparent));
+  --editorial-veil: linear-gradient(90deg, color-mix(in oklab, var(--ink) 78%, transparent) 0%, color-mix(in oklab, var(--ink) 38%, transparent) 33%, transparent 60%), linear-gradient(0deg, color-mix(in oklab, var(--ink) 45%, transparent), transparent 50%);
+  --velvet-seam-shadow: 0 0 22px color-mix(in oklab, var(--ink) 60%, transparent);
+}
+.brand-logo { height: auto; display: block; object-fit: contain; }
+.intro-logo-surface { background: var(--background); border: 1px solid var(--gold); }
+.velvet-panel { background: var(--primary); }
+.velvet-folds { display: flex; height: 100%; }
+.velvet-fold { flex: 1; background: var(--velvet-fold-gradient); position: relative; }
+.velvet-fold::after { content: ""; position: absolute; inset: 0; background: var(--velvet-top-shadow); }
+.velvet-seam { width: 3px; background: var(--gradient-gold); box-shadow: var(--velvet-seam-shadow); }
+.velvet-hem { height: 15px; border-top: 2px solid var(--gold); background: var(--primary); }
+.editorial-hero { height: min(740px, calc(100svh - 158px)); min-height: 570px; background: var(--ink); }
+.editorial-hero-photo { object-position: center; animation: royal-focus 4s var(--ease-lux) both; }
+.editorial-hero-veil { background: var(--editorial-veil); }
+.royal-section { padding-top: 80px; padding-bottom: 80px; }
+.editorial-portrait { padding: 7px; background: var(--background); outline: 1px solid var(--border); outline-offset: 6px; }
+.editorial-portrait img { border-radius: inherit; }
+.atelier-frame::before { content: ""; position: absolute; inset: -12px 12px 12px -12px; border: 1px solid var(--gold); z-index: -1; }
+.royal-nav-link { letter-spacing: 0; }
+.eyebrow { letter-spacing: 0; }
+@media (max-width: 767px) {
+  .editorial-hero { height: calc(100svh - 142px); min-height: 560px; max-height: 730px; }
+  .editorial-hero-photo { object-position: 65% center; }
+  .editorial-hero-veil { background: var(--royal-mobile-veil); }
+  .editorial-hero-content { padding-bottom: 58px; }
+  .royal-section { padding-top: 52px; padding-bottom: 52px; }
+}
+@media (max-width: 639px) { .editorial-portrait { max-width: 340px; margin-inline: auto; } }
+
+/* Slim see-through menu over the homepage photo */
+.header-over-hero { background: linear-gradient(180deg, color-mix(in oklab, var(--ink) 55%, transparent), transparent); }
+.editorial-hero { margin-top: -64px; height: min(780px, calc(100svh - 34px)); }
+@media (max-width: 767px) { .editorial-hero { margin-top: -56px; height: calc(100svh - 34px); } }
+
+/* Distinct luxury sections */
+.salon-section { background: var(--secondary); border-block: 1px solid color-mix(in oklab, var(--gold) 40%, transparent); }
+.vault-section { background: var(--primary); color: var(--primary-foreground); position: relative; overflow: hidden; }
+.vault-section::before { content: ""; position: absolute; inset: 24px; border: 1px solid color-mix(in oklab, var(--gold) 45%, transparent); pointer-events: none; }
+.vault-section .text-muted-foreground { color: color-mix(in oklab, var(--primary-foreground) 70%, transparent); }
+.ornament { display: flex; align-items: center; justify-content: center; gap: 14px; color: var(--gold); }
+.ornament::before, .ornament::after { content: ""; height: 1px; width: 56px; background: linear-gradient(90deg, transparent, var(--gold)); }
+.ornament::after { transform: scaleX(-1); }
+.rank-badge { font-family: var(--font-display); font-size: 2.6rem; line-height: 1; color: var(--gold); }
+.stylist-stage { background: var(--ink); color: var(--ink-foreground); position: relative; overflow: hidden; }
+.stylist-stage::after { content: ""; position: absolute; inset: 0; background: radial-gradient(60% 80% at 80% 50%, color-mix(in oklab, var(--gold) 18%, transparent), transparent 70%); pointer-events: none; }
+
+/* Hero: keep faces clear of the menu, gold jharokha frame, outfit tags */
+.editorial-hero-photo { object-position: center 18%; }
+.editorial-hero { padding-top: 0; }
+.editorial-hero::before { content: ""; position: absolute; inset: 0 0 auto; height: 150px; z-index: 1; pointer-events: none; background: linear-gradient(180deg, color-mix(in oklab, var(--ink) 70%, transparent), transparent); }
+.hero-jharokha { inset: 84px 22px 22px; z-index: 1; border: 1px solid color-mix(in oklab, var(--gold) 55%, transparent); border-radius: 50% 50% 0 0 / 70px 70px 0 0; }
+.hero-tag { z-index: 2; }
+.hero-tag-dot { position: relative; width: 14px; height: 14px; border-radius: 9999px; background: var(--gold); box-shadow: 0 0 0 4px color-mix(in oklab, var(--gold) 30%, transparent); }
+.hero-tag-dot::after { content: ""; position: absolute; inset: -8px; border-radius: 9999px; border: 1px solid var(--gold); animation: hero-pulse 2.4s ease-out infinite; }
+.hero-tag-label { font-size: 0.7rem; padding: 6px 10px; background: color-mix(in oklab, var(--ink) 75%, transparent); border: 1px solid color-mix(in oklab, var(--gold) 50%, transparent); color: var(--ink-foreground); opacity: 0; transform: translateX(-6px); transition: all .4s var(--ease-lux, ease); white-space: nowrap; }
+.hero-tag:hover .hero-tag-label, .hero-tag:focus-within .hero-tag-label { opacity: 1; transform: none; }
+@keyframes hero-pulse { from { transform: scale(.6); opacity: 1; } to { transform: scale(1.6); opacity: 0; } }
+@media (min-width: 1024px) { .editorial-hero-photo { object-position: center 12%; } }
+@media (max-width: 767px) { .hero-jharokha { inset: 70px 12px 12px; } .editorial-hero-photo { object-position: 65% 15%; } }
+@media (prefers-reduced-motion: reduce) { .hero-tag-dot::after { animation: none; } }
+
+/* Palace triptych: photographic occasion edits beneath the transparent menu. */
+.palace-triptych { margin-top: -64px; padding: 84px 0 0; }
+.triptych-heading { padding-bottom: 26px; }
+.triptych-rail { position: relative; display: grid; grid-template-columns: 1fr 1.12fr 1fr; align-items: end; gap: 38px; max-width: 1050px; margin-inline: auto; padding-inline: 38px; }
+.triptych-arch { padding: 7px; border: 1px solid var(--gold); border-radius: 50% 50% 0 0 / 30% 30% 0 0; }
+.triptych-arch::before { content: ""; position: absolute; inset: -5px; border: 1px solid color-mix(in oklab, var(--gold) 28%, transparent); border-radius: inherit; pointer-events: none; }
+.triptych-picture { height: clamp(260px, calc(100svh - 405px), 370px); border-radius: inherit; background: var(--secondary); }
+.triptych-groom .triptych-picture { height: clamp(295px, calc(100svh - 365px), 410px); }
+.triptych-picture img { object-fit: contain; object-position: center bottom; }
+.triptych-foot { padding: 21px 16px 24px; }
+@media (max-width: 767px) {
+  .palace-triptych { margin-top: -56px; padding-top: 74px; }
+  .triptych-heading { padding-bottom: 19px; }
+  .triptych-heading h1 { font-size: 44px; }
+  .triptych-rail { display: flex; align-items: stretch; gap: 24px; max-width: none; padding: 6px calc(50% - 135px); overflow-x: auto; scrollbar-width: none; scroll-snap-type: x mandatory; }
+  .triptych-rail::-webkit-scrollbar { display: none; }
+  .triptych-look { flex: 0 0 270px; scroll-snap-align: center; }
+  .triptych-picture, .triptych-groom .triptych-picture { height: clamp(205px, calc(100svh - 455px), 340px); }
+  .triptych-foot { padding-top: 12px; padding-bottom: 20px; }
+}
+@media (max-width: 359px) {
+  .triptych-look { flex-basis: 240px; }
+  .triptych-rail { padding-inline: calc(50% - 120px); }
+  .triptych-foot { gap: 6px; font-size: 9px; }
+}
